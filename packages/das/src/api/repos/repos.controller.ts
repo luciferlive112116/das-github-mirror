@@ -1,5 +1,6 @@
 import { Controller, Get, Param } from "@nestjs/common";
 import { ApiOperation, ApiParam, ApiTags } from "@nestjs/swagger";
+import { NoCache } from "../../cache";
 import { ReposService } from "./repos.service";
 
 @ApiTags("Repos")
@@ -26,6 +27,7 @@ export class ReposController {
   }
 
   @Get(":owner/:repo/installation")
+  @NoCache()
   @ApiOperation({
     summary: "GitHub App installation status for a repo",
     description:
